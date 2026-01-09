@@ -38,13 +38,14 @@ class FirebaseService {
     try {
       // Trigger the authentication flow
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-      
+
       if (googleUser == null) {
         return null; // User cancelled
       }
 
       // Obtain the auth details from the request
-      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
 
       // Create a new credential
       final credential = GoogleAuthProvider.credential(
@@ -67,7 +68,7 @@ class FirebaseService {
 
       if (result.status == LoginStatus.success) {
         // Create a credential from the access token
-        final OAuthCredential credential = 
+        final OAuthCredential credential =
             FacebookAuthProvider.credential(result.accessToken!.tokenString);
 
         // Sign in to Firebase with the Facebook credential
