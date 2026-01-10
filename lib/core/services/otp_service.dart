@@ -170,26 +170,6 @@ class OtpService {
     }
   }
 
-  /// Login with Firebase (Social Sign-In)
-  /// Backend endpoint: POST /api/v1/auth/firebase-login
-  /// Used for Apple, Google, and Facebook sign-in
-  Future<LoginResponse> loginWithFirebase({
-    required String firebaseIdToken,
-  }) async {
-    try {
-      final response = await _apiClient.post(
-        ApiConstants.firebaseLogin,
-        data: {
-          'firebase_id_token': firebaseIdToken,
-        },
-      );
-
-      return LoginResponse.fromJson(response.data['data']);
-    } catch (e) {
-      throw Exception('Failed to login with Firebase: $e');
-    }
-  }
-
   /// Send forgot password email
   /// Backend endpoint: POST /api/v1/auth/forgot-password
   Future<ForgotPasswordResponse> sendForgotPasswordEmail({
