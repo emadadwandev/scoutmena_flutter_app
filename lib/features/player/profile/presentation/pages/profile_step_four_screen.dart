@@ -121,6 +121,67 @@ class _ProfileStepFourScreenState extends State<ProfileStepFourScreen> {
       return;
     }
 
+    // Show stats verification notice dialog before submission
+    _showStatsVerificationDialog();
+  }
+
+  void _showStatsVerificationDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: Row(
+            children: [
+              Icon(Icons.info_outline, color: AppColors.primaryBlue),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'profile.player_reported_stats'.tr(),
+                  style: const TextStyle(fontSize: 18),
+                ),
+              ),
+            ],
+          ),
+          content: Text(
+            'profile.stats_verification_notice'.tr(),
+            style: const TextStyle(fontSize: 15),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: Text(
+                'common.cancel'.tr(),
+                style: TextStyle(color: Colors.grey[600]),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                _submitProfile();
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primaryGreen,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              child: Text(
+                'common.continue'.tr(),
+                style: const TextStyle(color: Colors.white),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _submitProfile() {
     final data = {
       ...widget.initialData,
       'profilePhoto': _profilePhoto,

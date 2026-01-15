@@ -183,6 +183,8 @@ class _PlayerProfileScreenState extends State<PlayerProfileScreen> {
                       ],
                       _buildContactInfoSection(profile),
                       const SizedBox(height: 24),
+                      _buildStatsDisclaimer(),
+                      const SizedBox(height: 24),
                     ],
                   ),
                 ),
@@ -817,6 +819,44 @@ class _PlayerProfileScreenState extends State<PlayerProfileScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildStatsDisclaimer() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: isDark ? Colors.grey[800]?.withOpacity(0.3) : Colors.grey[200],
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: isDark ? Colors.grey[700]! : Colors.grey[400]!,
+          width: 1,
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.info_outline,
+            size: 20,
+            color: isDark ? Colors.grey[400] : Colors.grey[700],
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              'profile.player_reported_stats'.tr(),
+              style: TextStyle(
+                fontSize: 13,
+                color: isDark ? Colors.grey[300] : Colors.grey[800],
+                fontWeight: FontWeight.w500,
+                height: 1.4,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
